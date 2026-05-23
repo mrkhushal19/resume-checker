@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ATS Recruiter & Career Coach | Resume Analyzer, Optimizer & Strategist</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Vanilla CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Deep Space Background Particles -->
+    <div class="bg-particles">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#a855f7"/>
+                        <stop offset="1" stop-color="#06b6d4"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="logo-text">ROAST<span class="text-accent">&amp;</span>RECRUIT</span>
+        </div>
+        <div class="header-actions">
+            <button id="toggle-settings-btn" class="icon-btn btn-settings" title="Gemini API Settings">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>API Settings</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Welcome Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Elevate Your ATS Game</h1>
+            <p class="hero-subtitle">Roast your resume diagnostics, rewrite optimized experiences, and generate your career strategist roadmap in one click.</p>
+        </section>
+
+        <!-- API Settings Drawer (Popup) -->
+        <div id="settings-drawer" class="settings-drawer hidden">
+            <div class="drawer-content glass-card">
+                <div class="drawer-header">
+                    <h3>Configure Gemini AI API</h3>
+                    <button id="close-settings-btn" class="close-btn">&times;</button>
+                </div>
+                <div class="drawer-body">
+                    <p class="settings-help">Provide your Google Gemini API Key to enable deeper generative analysis. Your key is stored strictly locally in your browser cache.</p>
+                    <div class="form-group">
+                        <label for="api-key-input">Gemini API Key</label>
+                        <div class="input-with-button">
+                            <input type="password" id="api-key-input" placeholder="AIzaSy..." autocomplete="off">
+                            <button id="toggle-key-visibility" class="toggle-visibility">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="api-status-badge">
+                        <span class="status-dot disconnected" id="status-dot"></span>
+                        <span class="status-text" id="status-text">Disconnected (Using Local Matching Engine)</span>
+                    </div>
+                    <div class="drawer-actions">
+                        <button id="save-settings-btn" class="primary-btn">Save Configurations</button>
+                        <button id="clear-settings-btn" class="secondary-btn">Clear Key</button>
+                    </div>
+                    <p class="api-hint">Don't have a key? <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Get a free key here</a>, or close this panel to run the fast local ATS scanner.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Workspace Grid -->
+        <div class="workspace-grid">
+            
+            <!-- INPUT COLUMN -->
+            <div class="card-column input-column">
+                <div class="glass-card main-input-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="step-badge">01</span>
+                            <h2>Candidate Profile &amp; Job Target</h2>
+                        </div>
+                        <div class="demo-selector-group">
+                            <label for="demo-select">Load Preset Demo:</label>
+                            <select id="demo-select">
+                                <option value="" disabled selected>Select an Industry Preset...</option>
+                                <option value="frontend">Frontend React Developer vs Modern UI Tech Stack</option>
+                                <option value="data">Data Scientist / AI Specialist vs Enterprise ML role</option>
+                                <option value="marketing">Growth Marketing Lead vs Strategic B2B Tech JD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Resume Field -->
+                        <div class="form-group flex-group">
+                            <div class="group-header">
+                                <label for="resume-text">Candidate Resume / CV Text</label>
+                                <div class="file-upload-wrapper">
+                                    <input type="file" id="resume-file" accept=".txt,.json" class="file-input-hidden">
+                                    <label for="resume-file" class="file-upload-label">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                        <span>Upload File (.txt)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <textarea id="resume-text" class="custom-textarea" placeholder="Paste the candidate's complete resume details here... (Include Work Experience, Skills, Projects, and Education)"></textarea>
+                        </div>
+
+                        <!-- Job Description Field -->
+                        <div class="form-group flex-group">
+                            <div class="group-header">
+                                <label for="jd-text">Target Job Description (JD)</label>
+                            </div>
+                            <textarea id="jd-text" class="custom-textarea" placeholder="Paste the complete job description details here... (Include Key Responsibilities, Technical Requirements, Qualifications, and Core Stack)"></textarea>
+                        </div>
+
+                        <div class="actions-wrapper">
+                            <button id="analyze-btn" class="glow-button">
+                                <span class="btn-text">Run Diagnostic Roast &amp; Roadmap</span>
+                                <span class="btn-glow"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTPUT COLUMN (DASHBOARD RESULTS) -->
+            <div class="card-column output-column">
+                
+                <!-- Placeholder State -->
+                <div id="results-placeholder" class="glass-card placeholder-card">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon-pulse">
+                            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="url(#icon-grad)" stroke-width="1.5">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                <defs>
+                                    <linearGradient id="icon-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#a855f7"/>
+                                        <stop offset="1" stop-color="#06b6d4"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Diagnostics Engine Standby</h3>
+                        <p>Provide a resume and target job description on the left, then click the glow button to run ATS diagnostic matches and generate a brutally honest recruiter report.</p>
+                        <button id="try-sample-btn" class="secondary-btn text-cyan">Instant Try with Preset Demo</button>
+                    </div>
+                </div>
+
+                <!-- Loading State Skeleton -->
+                <div id="results-loading" class="glass-card skeleton-card hidden">
+                    <div class="loading-spinner-wrapper">
+                        <div class="spinner"></div>
+                        <span class="loading-label">Formulating Career Strategy &amp; Tailored Roadmap...</span>
+                    </div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-line header-skele"></div>
+                        <div class="skeleton-row">
+                            <div class="skeleton-circle"></div>
+                            <div class="skeleton-lines">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-line text-skele"></div>
+                        <div class="skeleton-line text-skele"></div>
+                        <div class="skeleton-line text-skele"></div>
+                    </div>
+                </div>
+
+                <!-- Results Loaded State (Dashboard Wrapper) -->
+                <div id="results-dashboard" class="dashboard-wrapper hidden">
+                    
+                    <!-- TAB NAVIGATION SWITCHER -->
+                    <div class="dashboard-tabs">
+                        <button class="tab-link active" data-tab="diagnostics">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="tab-icon">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span>ATS Recruiter Roast</span>
+                        </button>
+                        <button class="tab-link" data-tab="optimizer">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="tab-icon">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                            <span>AI Resume Optimizer</span>
+                        </button>
+                        <button class="tab-link" data-tab="roadmap">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="tab-icon">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2z"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <span>AI Career Roadmap</span>
+                        </button>
+                        <button class="tab-link" data-tab="keywords">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="tab-icon">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line>
+                            </svg>
+                            <span>ATS Keyword Scanner</span>
+                        </button>
+                        <button class="tab-link" data-tab="coverletter">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="tab-icon">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>AI Cover Letter</span>
+                        </button>
+                    </div>
+
+                    <!-- TAB CONTENT: DIAGNOSTICS (THE ROAST) -->
+                    <div id="tab-diagnostics" class="tab-content active">
+                        
+                        <!-- Score Card Grid -->
+                        <div class="score-card-grid">
+                            
+                            <!-- Circular Gauge Card -->
+                            <div class="glass-card gauge-card">
+                                <div class="gauge-box">
+                                    <svg class="circular-chart" viewBox="0 0 36 36">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <path id="circle-progress" class="circle-val"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <text x="18" y="20.35" class="percentage" id="score-val-text">0%</text>
+                                    </svg>
+                                    <span class="gauge-label">ATS Relevance Score</span>
+                                </div>
+                            </div>
+
+                            <!-- Verdict Card -->
+                            <div class="glass-card verdict-card">
+                                <div class="verdict-header">
+                                    <span class="tag-label">ATS VERDICT</span>
+                                    <div id="verdict-badge" class="verdict-badge match-fit">Strong Fit</div>
+                                </div>
+                                <div class="verdict-summary">
+                                    <h3>Recruiter Assessment</h3>
+                                    <p id="verdict-description">Initializing...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Recruiter Coach Detailed Review -->
+                        <div class="glass-card coach-review-card margin-top">
+                            <div class="review-title">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <h3>Brutally Honest AI Recruiter Feedback</h3>
+                            </div>
+                            <div class="coach-speech-bubble">
+                                <p id="coach-review-text">Initializing brutally honest analysis...</p>
+                            </div>
+                        </div>
+
+                        <!-- Strengths and Weaknesses -->
+                        <div class="strengths-weaknesses-split margin-top">
+                            
+                            <!-- Strengths -->
+                            <div class="glass-card strength-card">
+                                <div class="header-indicator is-strength">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <h3>Key Strengths</h3>
+                                </div>
+                                <ul class="bullet-list" id="strengths-list">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+
+                            <!-- Weaknesses -->
+                            <div class="glass-card weakness-card">
+                                <div class="header-indicator is-weakness">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                    <h3>Critical Weaknesses</h3>
+                                </div>
+                                <ul class="bullet-list" id="weaknesses-list">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Skills Matrix Dashboard -->
+                        <div class="glass-card skills-matrix-card margin-top">
+                            <div class="card-header border-bottom">
+                                <h3>Skills Alignment Radar</h3>
+                            </div>
+                            
+                            <div class="skills-split">
+                                <!-- Matched Skills -->
+                                <div class="skills-block">
+                                    <h4 class="matched-title">
+                                        <span class="dot green-dot"></span>
+                                        Matched Skills
+                                    </h4>
+                                    <div class="skills-tags-container" id="matched-skills-container">
+                                        <!-- Pills Dynamic -->
+                                    </div>
+                                </div>
+
+                                <!-- Missing Skills -->
+                                <div class="skills-block">
+                                    <h4 class="missing-title">
+                                        <span class="dot orange-dot"></span>
+                                        Missing / Gap Skills
+                                    </h4>
+                                    <div class="skills-tags-container" id="missing-skills-container">
+                                        <!-- Pills Dynamic -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Drawer (Export) -->
+                        <div class="results-actions margin-top">
+                            <button id="download-json-btn" class="action-btn text-accent-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download JSON Diagnostics</span>
+                            </button>
+                            <button id="print-report-btn" class="action-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                <span>Export Report PDF</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- TAB CONTENT: RESUME OPTIMIZER (THE WRITER) -->
+                    <div id="tab-optimizer" class="tab-content">
+                        
+                        <!-- Sub-tab switcher -->
+                        <div class="optimizer-control-bar">
+                            <div class="sub-tabs-container">
+                                <button class="sub-tab-link active" data-subtab="preview">Visual Resume Preview</button>
+                                <button class="sub-tab-link" data-subtab="json">Structured JSON Output</button>
+                            </div>
+                            <div class="optimizer-actions">
+                                <button id="copy-optimizer-btn" class="icon-btn-sm" title="Copy Resume Content">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" class="mr-1">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span id="copy-btn-text">Copy Content</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 1: VISUAL PREVIEW CARD -->
+                        <div id="subtab-preview" class="subtab-content active">
+                            <div class="resume-preview-sheet" id="resume-preview-sheet">
+                                <div class="cv-header">
+                                    <h1 id="cv-name">Candidate Name</h1>
+                                    <p id="cv-contact">Email | Phone | Location | Links</p>
+                                </div>
+                                
+                                <div class="cv-section">
+                                    <h2 class="cv-section-title">Professional Summary</h2>
+                                    <p id="cv-summary">Tailored summary goes here...</p>
+                                </div>
+                                
+                                <div class="cv-section">
+                                    <h2 class="cv-section-title">Key Core Competencies</h2>
+                                    <div class="cv-skills-grid" id="cv-skills">
+                                        <!-- Dynamic skills tag grid -->
+                                    </div>
+                                </div>
+                                
+                                <div class="cv-section">
+                                    <h2 class="cv-section-title">Professional Experience</h2>
+                                    <div id="cv-experience">
+                                        <!-- Dynamic experience sections rewritten in STAR format -->
+                                    </div>
+                                </div>
+
+                                <div class="cv-section-row">
+                                    <div class="cv-section flex-half">
+                                        <h2 class="cv-section-title">Education</h2>
+                                        <div id="cv-education">
+                                            <!-- Dynamic education -->
+                                        </div>
+                                    </div>
+                                    <div class="cv-section flex-half">
+                                        <h2 class="cv-section-title">Certifications</h2>
+                                        <div id="cv-certifications">
+                                            <!-- Dynamic certifications -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 2: RAW STRUCTURAL JSON CODE BLOCK -->
+                        <div id="subtab-json" class="subtab-content">
+                            <div class="json-code-container">
+                                <div class="code-header">
+                                    <span class="code-language">JSON</span>
+                                    <button class="copy-code-btn" id="copy-json-btn">Copy JSON</button>
+                                </div>
+                                <pre><code id="json-code-block" class="jetbrains-mono">{ "loading": "Rewriting structural resume JSON..." }</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Exporter bottom bar -->
+                        <div class="results-actions margin-top">
+                            <button id="download-cv-json-btn" class="action-btn text-accent-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download Resume JSON</span>
+                            </button>
+                            <button id="print-cv-btn" class="action-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                <span>Print Optimized Resume</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- TAB CONTENT: CAREER ROADMAP (THE STRATEGIST) -->
+                    <div id="tab-roadmap" class="tab-content">
+                        
+                        <!-- Sub-tab switcher -->
+                        <div class="optimizer-control-bar">
+                            <div class="sub-tabs-container">
+                                <button class="sub-tab-link active" data-subtab="roadmap-visual">Personalized Strategy Roadmap</button>
+                                <button class="sub-tab-link" data-subtab="roadmap-json">Structured JSON Output</button>
+                            </div>
+                            <div class="optimizer-actions">
+                                <button id="copy-roadmap-btn" class="icon-btn-sm" title="Copy Roadmap Text">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span>Copy Strategy Text</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 1: VISUAL TIMELINE PREVIEW -->
+                        <div id="subtab-roadmap-visual" class="subtab-content active">
+                            
+                            <!-- Top Gaps Grid -->
+                            <div class="glass-card top-gaps-container margin-bottom">
+                                <div class="card-header border-bottom">
+                                    <h3>Top 5 Skills to Acquire</h3>
+                                </div>
+                                <div class="skills-acquire-grid" id="skills-to-learn-container">
+                                    <!-- Dynamic gap cards -->
+                                </div>
+                            </div>
+
+                            <!-- Credentials & Quick Wins Split -->
+                            <div class="strengths-weaknesses-split margin-bottom">
+                                
+                                <!-- Recommended Industry Credentials -->
+                                <div class="glass-card certs-card">
+                                    <div class="header-indicator is-strength">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                            <circle cx="12" cy="8" r="7"></circle>
+                                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                        </svg>
+                                        <h3>Recommended Credentials</h3>
+                                    </div>
+                                    <ul class="badge-list" id="recommended-certs-list">
+                                        <!-- Dynamic badges -->
+                                    </ul>
+                                </div>
+
+                                <!-- 3 Immediate Resume Quick Wins -->
+                                <div class="glass-card quick-wins-card">
+                                    <div class="header-indicator is-weakness">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                        <h3>3 Immediate Resume Quick Wins</h3>
+                                    </div>
+                                    <ul class="quick-win-checklist" id="quick-wins-list">
+                                        <!-- Dynamic wins checkmarks -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Visual Month Timeline Map -->
+                            <div class="glass-card timeline-card">
+                                <div class="card-header border-bottom">
+                                    <h3>Estimated Learning Timeline</h3>
+                                </div>
+                                <div class="timeline-track-vertical" id="learning-timeline-container">
+                                    <!-- Dynamic milestones progression -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- SUB-TAB 2: RAW JSON ROADMAP CODE -->
+                        <div id="subtab-roadmap-json" class="subtab-content">
+                            <div class="json-code-container">
+                                <div class="code-header">
+                                    <span class="code-language">JSON</span>
+                                    <button class="copy-code-btn" id="copy-roadmap-json-btn">Copy JSON</button>
+                                </div>
+                                <pre><code id="roadmap-json-code-block" class="jetbrains-mono">{ "loading": "Generating strategic Roadmap JSON..." }</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Download Roadmap Bottom bar -->
+                        <div class="results-actions margin-top">
+                            <button id="download-roadmap-json-btn" class="action-btn text-accent-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download Roadmap JSON</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- TAB CONTENT: ATS KEYWORD SCANNER (THE SCANNER) -->
+                    <div id="tab-keywords" class="tab-content">
+                        
+                        <!-- Sub-tab switcher -->
+                        <div class="optimizer-control-bar">
+                            <div class="sub-tabs-container">
+                                <button class="sub-tab-link active" data-subtab="keywords-visual">Keyword Density & Bullet Suggestions</button>
+                                <button class="sub-tab-link" data-subtab="keywords-json">Structured JSON Output</button>
+                            </div>
+                            <div class="optimizer-actions">
+                                <button id="copy-keywords-btn" class="icon-btn-sm" title="Copy Keyword Scan">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span>Copy Highlights</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 1: VISUAL SCANNER PREVIEW -->
+                        <div id="subtab-keywords-visual" class="subtab-content active">
+                            <!-- Dual Score Grid -->
+                            <div class="score-card-grid margin-bottom">
+                                <!-- Density Score Gauge -->
+                                <div class="glass-card gauge-card">
+                                    <div class="gauge-box">
+                                        <svg class="circular-chart" viewBox="0 0 36 36">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <path id="keywords-density-progress" class="circle-val stroke-cyan" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <text x="18" y="20.35" class="percentage text-cyan" id="keywords-density-text">0%</text>
+                                        </svg>
+                                        <span class="gauge-label font-smaller">Keyword Density</span>
+                                    </div>
+                                </div>
+
+                                <!-- ATS Friendly Score Gauge -->
+                                <div class="glass-card gauge-card">
+                                    <div class="gauge-box">
+                                        <svg class="circular-chart" viewBox="0 0 36 36">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <path id="keywords-ats-progress" class="circle-val stroke-purple" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                            <text x="18" y="20.35" class="percentage text-purple" id="keywords-ats-text">0%</text>
+                                        </svg>
+                                        <span class="gauge-label font-smaller">ATS Optimization Score</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Top 10 Missing Keywords from JD -->
+                            <div class="glass-card top-gaps-container margin-bottom">
+                                <div class="card-header border-bottom">
+                                    <h3>Top 10 Missing Keywords from JD</h3>
+                                </div>
+                                <div class="skills-acquire-grid" id="missing-keywords-container">
+                                    <!-- Dynamic missing keywords with frequency badges -->
+                                </div>
+                            </div>
+
+                            <!-- Suggested Rephrased Bullets -->
+                            <div class="glass-card timeline-card">
+                                <div class="card-header border-bottom">
+                                    <h3>Suggested Rephrased Bullet Points (Optimized for ATS)</h3>
+                                </div>
+                                <div class="rephrased-bullets-container" id="rephrased-bullets-container">
+                                    <!-- Dynamic rephrased bullets -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 2: RAW JSON KEYWORDS CODE -->
+                        <div id="subtab-keywords-json" class="subtab-content">
+                            <div class="json-code-container">
+                                <div class="code-header">
+                                    <span class="code-language">JSON</span>
+                                    <button class="copy-code-btn" id="copy-keywords-json-btn">Copy JSON</button>
+                                </div>
+                                <pre><code id="keywords-json-code-block" class="jetbrains-mono">{ "loading": "Scanning keywords..." }</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Download Keywords Bottom bar -->
+                        <div class="results-actions margin-top">
+                            <button id="download-keywords-json-btn" class="action-btn text-accent-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download Scan JSON</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT: AI COVER LETTER GENERATOR (THE COVER LETTER) -->
+                    <div id="tab-coverletter" class="tab-content">
+                        
+                        <!-- Sub-tab switcher -->
+                        <div class="optimizer-control-bar">
+                            <div class="sub-tabs-container">
+                                <button class="sub-tab-link active" data-subtab="coverletter-visual">Personalized Cover Letter Preview</button>
+                                <button class="sub-tab-link" data-subtab="coverletter-json">Structured JSON Output</button>
+                            </div>
+                            <div class="optimizer-actions">
+                                <button id="copy-coverletter-btn" class="icon-btn-sm" title="Copy Cover Letter Text">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span>Copy Letter Text</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 1: VISUAL COVER LETTER PREVIEW -->
+                        <div id="subtab-coverletter-visual" class="subtab-content active">
+                            <div class="resume-preview-sheet" id="coverletter-preview-sheet">
+                                <div class="cv-header letter-header">
+                                    <h1 id="letter-candidate-name">Candidate Name</h1>
+                                    <p id="letter-candidate-contact">Email | Phone | Location</p>
+                                    <div class="letter-date-divider" id="letter-date">May 23, 2026</div>
+                                </div>
+                                <div class="letter-body-content">
+                                    <p class="letter-salutation">Dear Hiring Manager,</p>
+                                    <p id="letter-paragraph-1" class="letter-para">Hook + role interest paragraph goes here...</p>
+                                    <p id="letter-paragraph-2" class="letter-para">Top 3 matching achievements with metrics paragraph goes here...</p>
+                                    <p id="letter-paragraph-3" class="letter-para">Cultural fit + call to action paragraph goes here...</p>
+                                    <p class="letter-signoff">Sincerely,</p>
+                                    <p id="letter-signature-name" class="letter-signature">Candidate Name</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB 2: RAW JSON COVER LETTER CODE -->
+                        <div id="subtab-coverletter-json" class="subtab-content">
+                            <div class="json-code-container">
+                                <div class="code-header">
+                                    <span class="code-language">JSON</span>
+                                    <button class="copy-code-btn" id="copy-coverletter-json-btn">Copy JSON</button>
+                                </div>
+                                <pre><code id="coverletter-json-code-block" class="jetbrains-mono">{ "loading": "Generating cover letter JSON..." }</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Action buttons bottom bar -->
+                        <div class="results-actions margin-top">
+                            <button id="download-coverletter-json-btn" class="action-btn text-accent-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download Letter JSON</span>
+                            </button>
+                            <button id="print-coverletter-btn" class="action-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                <span>Print Cover Letter</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 ROAST&amp;RECRUIT. Built for ultimate career strategy and recruitment optimization.</p>
+    </footer>
+
+    <!-- Vanilla Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
